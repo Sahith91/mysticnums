@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import './InstructionModal.css';
 
-const InstructionModal = ({ openInitially = true }) => {
-  const [open, setOpen] = useState(openInitially);
+const InstructionModal = ({ isInstructionsModalOpen, closeModal }) => {
+  const [open, setOpen] = useState(isInstructionsModalOpen);
 
   useEffect(() => {
     // prevent background scroll when modal is open
@@ -16,7 +16,7 @@ const InstructionModal = ({ openInitially = true }) => {
   return (
     <div className="instr-overlay" role="dialog" aria-modal="true" aria-label="Instructions">
       <div className="instr-modal">
-        <button className="instr-close" onClick={() => setOpen(false)} aria-label="Close instructions">✕</button>
+        <button className="instr-close" onClick={() => closeModal()} aria-label="Close instructions">✕</button>
         <h2 className="instr-title">How to play</h2>
         <p className="instr-lead">Follow the steps carefully — the trick works every time.</p>
         <ol className="instr-list">
@@ -27,7 +27,7 @@ const InstructionModal = ({ openInitially = true }) => {
           <li>When the result is ready, close this box and continue with the game to see the prediction.</li>
         </ol>
         <div className="instr-actions">
-          <button className="btn" onClick={() => setOpen(false)}>Start</button>
+          <button className="btn" onClick={() => closeModal()}>Start</button>
         </div>
       </div>
     </div>

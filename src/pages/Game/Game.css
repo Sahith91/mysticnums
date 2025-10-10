@@ -18,6 +18,7 @@ html, body, #root {
 .game-container {
   width: 90vw;
   height: 90vh;
+  top: 50px;
   margin: 5vh auto; /* center with equal top/bottom spacing */
   padding: 28px;
   display: flex;
@@ -38,7 +39,7 @@ body {
 }
 
 .game-title { margin: 0 0 8px 0; font-size: 28px; }
-.game-description { color: var(--muted); margin:0; }
+.game-description { color: var(--muted); margin-top:50px; }
 
 @media (max-width: 640px) {
   .game-container { width: calc(100vw - 36px); height: auto; margin: 18px; padding: 16px; border-radius: 10px; }
@@ -124,3 +125,113 @@ body {
 }
 
 .reveal-btn:active{ transform: translateY(1px); }
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(100px, 1fr)); /* max 8 columns */
+  gap: 10px;
+  margin-top: 18px;
+  /* occupy remaining container space and be scrollable */
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 6px; /* for scrollbar gap */
+}
+
+/* Responsive column reductions so items fit nicely on narrower screens */
+@media (max-width: 1200px) {
+  .numbers-grid { grid-template-columns: repeat(6, minmax(90px, 1fr)); }
+}
+@media (max-width: 900px) {
+  .numbers-grid { grid-template-columns: repeat(4, minmax(80px, 1fr)); }
+}
+@media (max-width: 640px) {
+  .numbers-grid { grid-template-columns: repeat(3, 1fr); max-height: 64vh; }
+}
+
+.instructions-btn{
+    background: transparent;
+    color: var(--gold-700);
+    border: 1px solid rgba(140,103,0,0.12);
+    box-shadow: 0 4px 12px rgba(140,103,0,0.12);
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+.game-container {
+  /* ...existing code... */
+  padding-bottom: 88px; /* space for sticky footer (desktop + mobile safe) */
+}
+
+/* Footer area inside the game container */
+.game-footer{
+  display:flex;
+  justify-content:center;
+  padding:10px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.00), rgba(255,255,255,0.02));
+  z-index: 20;
+  /* keep footer visible while numbers-grid scrolls */
+  position: sticky;
+  bottom: 0;
+  backdrop-filter: blur(2px);
+  border-top: 1px solid rgba(140,103,0,0.06);
+}
+
+/* Mobile: make footer float above content so it's always accessible */
+@media (max-width: 640px) {
+  .game-container {
+    width: calc(100vw - 36px);
+    height: auto;
+    margin: 18px;
+    padding: 16px;
+    border-radius: 10px;
+    padding-bottom: 120px; /* extra space for the floating footer */
+  }
+
+  .game-footer{
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 12px;
+    width: calc(100% - 40px);
+    max-width: 720px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    padding: 8px 16px;
+  }
+
+  /* keep Reveal button prominent and full width on small screens */
+  .reveal-btn{
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 10px;
+  }
+
+  /* make Instructions button accessible: float at top-right */
+  .instructions-btn{
+    position: fixed;
+    top: 5px;
+    right: 0px;
+   
+    transform: translateX(-50%);
+    z-index: 30;
+    background: rgba(255,255,255,0.06);
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  /* ensure scrollable grid has room for the fixed footer */
+  .numbers-grid {
+    max-height: calc(100vh - 220px); /* leaves space for header + footer */
+    overflow-y: auto;
+  }
+}
+
+.instructions{
+    cursor: pointer;
+    color: rgb(255, 136, 0);
+    font-size: medium;
+}
+
