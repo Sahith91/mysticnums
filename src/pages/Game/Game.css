@@ -1,0 +1,126 @@
+:root {
+  /* Match the classic gold palette used in Home.css */
+  --gold-100: #fffaf0;
+  --gold-200: #f7ecd6;
+  --gold-500: #d4af37;
+  --gold-600: #b8860b;
+  --gold-700: #8c6700;
+  --charcoal: #222222;
+  --muted: #6b5e4a;
+  --glass: rgba(255, 250, 240, 0.6);
+  --white: #ffffff;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+.game-container {
+  width: 90vw;
+  height: 90vh;
+  margin: 5vh auto; /* center with equal top/bottom spacing */
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.12));
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.25);
+  border: 1px solid rgba(140,103,0,0.12);
+  color: var(--charcoal);
+  overflow: hidden; /* keep inner scroll to numbers grid */
+}
+
+/* Page background matching Home */
+body {
+  background: linear-gradient(180deg, var(--gold-100) 0%, var(--gold-200) 60%, var(--gold-500) 100%);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.game-title { margin: 0 0 8px 0; font-size: 28px; }
+.game-description { color: var(--muted); margin:0; }
+
+@media (max-width: 640px) {
+  .game-container { width: calc(100vw - 36px); height: auto; margin: 18px; padding: 16px; border-radius: 10px; }
+  .game-title { font-size: 20px; }
+}
+
+/* Numbers grid */
+
+/* Minimal scrollable grid */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+  /* occupy remaining container space and be scrollable */
+  flex: 1 1 auto;
+  max-height: none;
+  overflow-y: auto;
+  padding-right: 6px; /* for scrollbar gap */
+}
+
+.number-item {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.number-item:focus,
+.number-item:hover {
+  background: rgba(212,175,55,0.03);
+  outline: none;
+}
+
+/* Number is primary (highlighted), symbol is secondary */
+.num {
+  font-size:18px;
+  color:var(--gold-700);
+  font-weight:700;
+}
+
+.symbol {
+  width:38px;
+  height:38px;
+  border-radius:6px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background: transparent;
+  color: var(--muted);
+  font-size:16px;
+  font-weight:700;
+}
+
+@media (max-width: 420px) {
+  .numbers-grid { grid-template-columns: repeat(3, 1fr); max-height: 64vh; }
+  .num { font-size:16px; }
+  .symbol { width:32px; height:32px; font-size:14px; }
+}
+
+/* Footer area inside the game container */
+.game-footer{
+  display:flex;
+  justify-content:center;
+  padding-top:10px;
+  padding-bottom:6px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.02));
+}
+
+.reveal-btn{
+  background: linear-gradient(180deg, var(--gold-500), var(--gold-600));
+  color: var(--white);
+  border:none;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-weight:700;
+  box-shadow: 0 8px 20px rgba(168,129,42,0.18);
+  cursor:pointer;
+}
+
+.reveal-btn:active{ transform: translateY(1px); }
