@@ -1,6 +1,7 @@
 {
   "name": "mysticnums",
   "version": "0.1.0",
+  "homepage": "https://sahith91.github.io/mysticnums", 
   "private": true,
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
@@ -53,4 +54,6 @@
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.14"
   }
+
+  
 }
