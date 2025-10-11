@@ -77,9 +77,13 @@ const Game = () => {
                     closeModal={closeInstructionsModal}
                 />
             )}
+            <div className='header'>
+              
+            <p className="game-description">Search for the result number and concentrate on it's symbol.. Click reveal after 3 seconds.  
+              <span className="instructions" onClick={()=>setIsInstructionsModalOpen(true)}>  Instructions</span>
+            </p>
+            </div>
             
-            <p className="game-description">Search for the result number and concentrate on it's symbol.. Click reveal after 3 seconds</p>
-            <p className="instructions" onClick={()=>setIsInstructionsModalOpen(true)}>Instructions</p>
 
             <div className="numbers-grid" role="list" aria-label="Numbers 1 to 99">
                 {numbers.map((n) => (

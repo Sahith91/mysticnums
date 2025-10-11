@@ -15,7 +15,7 @@ const InstructionModal = ({ isInstructionsModalOpen, closeModal }) => {
 
   return (
     <div className="instr-overlay" role="dialog" aria-modal="true" aria-label="Instructions">
-      <div className="instr-modal">
+      <div className="instr-modal instr-modal-centered">
         <button className="instr-close" onClick={() => closeModal()} aria-label="Close instructions">✕</button>
         <h2 className="instr-title">How to play</h2>
         <p className="instr-lead">Follow the steps carefully — the trick works every time.</p>
@@ -23,7 +23,6 @@ const InstructionModal = ({ isInstructionsModalOpen, closeModal }) => {
           <li>Choose any number between <strong>10 and 99</strong> from the grid.</li>
           <li>Add the two digits of your chosen number together (for example if you choose 47, 4 + 7 = 11).</li>
           <li>Subtract that sum from your original number (for example, 47 − 11 = 36).</li>
-          
           <li>When the result is ready, close this box and continue with the game to see the prediction.</li>
         </ol>
         <div className="instr-actions">

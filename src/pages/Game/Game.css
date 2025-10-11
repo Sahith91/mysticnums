@@ -39,7 +39,8 @@ body {
 }
 
 .game-title { margin: 0 0 8px 0; font-size: 28px; }
-.game-description { color: var(--muted); margin-top:50px; }
+.game-description { color: var(--muted); ;
+position: fixed; top: 25px;}
 
 @media (max-width: 640px) {
   .game-container { width: calc(100vw - 36px); height: auto; margin: 18px; padding: 16px; border-radius: 10px; }
@@ -210,17 +211,7 @@ body {
   }
 
   /* make Instructions button accessible: float at top-right */
-  .instructions-btn{
-    position: fixed;
-    top: 5px;
-    right: 0px;
-   
-    transform: translateX(-50%);
-    z-index: 30;
-    background: rgba(255,255,255,0.06);
-    padding: 8px 12px;
-    border-radius: 10px;
-  }
+ 
 
   /* ensure scrollable grid has room for the fixed footer */
   .numbers-grid {
@@ -229,9 +220,17 @@ body {
   }
 }
 
+
+
+.header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
 .instructions{
-    cursor: pointer;
-    color: rgb(255, 136, 0);
-    font-size: medium;
+  margin-bottom: 10px;
+  color: orange;
 }
 

@@ -19,15 +19,12 @@ const RevealModal = ({ open = false, symbol = '', onClose = () => {} }) => {
 
         <header className="reveal-header">
           <h2 className="reveal-title">Focus on the Symbol</h2>
-          <p className="reveal-sub">All multiples of 9 share this symbol</p>
+         
         </header>
 
         <div className="reveal-body">
           <div className="symbol-display" aria-hidden="true">{symbol}</div>
-          <p className="reveal-instructions">
-            Choose a number between 10 and 99. Add its two digits and subtract that sum from the original number.
-            Concentrate on the resultant number's symbol shown above.
-          </p>
+          
         </div>
 
         <footer className="reveal-actions">

@@ -29,7 +29,7 @@
 
 .instr-title{ margin:0 0 8px 0; color:var(--gold-700); }
 .instr-lead{ color:var(--muted); margin:0 0 12px 0; }
-.instr-list{ margin: 12px 0 16px 20px; color:var(--muted);
+.instr-list{  color:var(--muted);
 display: flex;
 flex-direction: column;
 justify-content: center;
